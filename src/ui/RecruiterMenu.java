@@ -1,19 +1,22 @@
 package ui;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeParseException;
-import java.util.List;
-import java.util.Scanner;
-
 import dao.ApplicationDAO;
 import dao.UserDAO;
+
 import exception.InvalidInputException;
 import exception.JobNotFoundException;
+
 import model.Application;
 import model.ApplicationStatus;
 import model.Recruiter;
 import model.User;
+
 import service.JobService;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.List;
+import java.util.Scanner;
 
 /** Console portal and dashboard for recruiter users. */
 public class RecruiterMenu {
@@ -56,7 +59,9 @@ public class RecruiterMenu {
         if (password == null) return;
 
         AdminMenu.viewCompanies();
-        int companyId = Main.promptPositiveInt("Enter your Company ID from the list above: ", "Invalid Company ID!");
+        int companyId =
+                Main.promptPositiveInt(
+                        "Enter your Company ID from the list above: ", "Invalid Company ID!");
         if (companyId == -1) return;
 
         String designation = Main.promptRequired("Enter designation: ", "Designation");
@@ -95,7 +100,8 @@ public class RecruiterMenu {
                     jobService.displayRecruiterJobs(recruiter.getId());
                     break;
                 case "4":
-                    int editId = Main.promptPositiveInt("Enter Job ID to edit: ", "Invalid Job ID!");
+                    int editId =
+                            Main.promptPositiveInt("Enter Job ID to edit: ", "Invalid Job ID!");
                     if (editId != -1) saveOrUpdateJob(sc, recruiter, jobService, editId);
                     break;
                 case "5":
@@ -115,7 +121,8 @@ public class RecruiterMenu {
         }
     }
 
-    private static void saveOrUpdateJob(Scanner sc, Recruiter recruiter, JobService jobService, int editJobId) {
+    private static void saveOrUpdateJob(
+            Scanner sc, Recruiter recruiter, JobService jobService, int editJobId) {
         try {
             String title = Main.promptRequired("Enter job title: ", "Job title");
             if (title == null) return;
@@ -123,17 +130,25 @@ public class RecruiterMenu {
             String description = Main.promptRequired("Enter job description: ", "Job description");
             if (description == null) return;
 
-            String location = Main.promptRequired("Enter location (e.g. Remote, Pune): ", "Location");
+            String location =
+                    Main.promptRequired("Enter location (e.g. Remote, Pune): ", "Location");
             if (location == null) return;
 
             System.out.println("Job type: 1. Internship  2. Full-time  3. Part-time");
             System.out.print("Enter choice: ");
             String jobType;
             switch (sc.nextLine().trim()) {
-                case "1": jobType = "Internship"; break;
-                case "2": jobType = "Full-time"; break;
-                case "3": jobType = "Part-time"; break;
-                default: throw new InvalidInputException("Invalid job type choice!");
+                case "1":
+                    jobType = "Internship";
+                    break;
+                case "2":
+                    jobType = "Full-time";
+                    break;
+                case "3":
+                    jobType = "Part-time";
+                    break;
+                default:
+                    throw new InvalidInputException("Invalid job type choice!");
             }
 
             System.out.print("Enter stipend: ");
@@ -142,7 +157,8 @@ public class RecruiterMenu {
                 throw new InvalidInputException("Stipend cannot be negative!");
             }
 
-            System.out.print(editJobId == -1 ? "Enter openings: " : "Enter openings still available: ");
+            System.out.print(
+                    editJobId == -1 ? "Enter openings: " : "Enter openings still available: ");
             int openings = Integer.parseInt(sc.nextLine().trim());
             if (editJobId == -1 && openings <= 0) {
                 throw new InvalidInputException("Openings must be greater than 0!");
@@ -165,11 +181,30 @@ public class RecruiterMenu {
             }
 
             if (editJobId == -1) {
-                if (jobService.createJob(recruiter.getId(), title, description, location, jobType, stipend, openings, minCgpa, deadline)) {
+                if (jobService.createJob(
+                        recruiter.getId(),
+                        title,
+                        description,
+                        location,
+                        jobType,
+                        stipend,
+                        openings,
+                        minCgpa,
+                        deadline)) {
                     System.out.println("Job posted successfully!");
                 }
             } else {
-                if (jobService.updateJob(editJobId, recruiter.getId(), title, description, location, jobType, stipend, openings, minCgpa, deadline)) {
+                if (jobService.updateJob(
+                        editJobId,
+                        recruiter.getId(),
+                        title,
+                        description,
+                        location,
+                        jobType,
+                        stipend,
+                        openings,
+                        minCgpa,
+                        deadline)) {
                     System.out.println("Job updated successfully!");
                 } else {
                     System.out.println("Unable to update job (job may not belong to you).");
@@ -191,7 +226,10 @@ public class RecruiterMenu {
         try {
             int applicants = jobService.countApplicants(jobId);
             if (applicants > 0) {
-                System.out.println("WARNING: " + applicants + " application(s) for this job will be deleted too.");
+                System.out.println(
+                        "WARNING: "
+                                + applicants
+                                + " application(s) for this job will be deleted too.");
                 System.out.print("Type 'DELETE' to confirm: ");
                 if (!Main.sc.nextLine().trim().equals("DELETE")) {
                     System.out.println("Cancelled.");
@@ -228,7 +266,8 @@ public class RecruiterMenu {
     }
 
     private static void updateApplicationStatus(Scanner sc, Recruiter recruiter) {
-        int applicationId = Main.promptPositiveInt("Enter Application ID: ", "Invalid Application ID!");
+        int applicationId =
+                Main.promptPositiveInt("Enter Application ID: ", "Invalid Application ID!");
         if (applicationId == -1) return;
 
         System.out.println("1. Shortlist");

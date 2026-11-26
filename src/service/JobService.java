@@ -1,19 +1,21 @@
 package service;
 
+import dao.JobDAO;
+
+import exception.IneligibleException;
+import exception.InvalidInputException;
+import exception.JobClosedException;
+import exception.JobNotFoundException;
+
+import model.Job;
+import model.RankedItem;
+import model.Student;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-
-import dao.JobDAO;
-import exception.IneligibleException;
-import exception.InvalidInputException;
-import exception.JobClosedException;
-import exception.JobNotFoundException;
-import model.Job;
-import model.RankedItem;
-import model.Student;
 
 /** Business logic for managing, searching, filtering, and sorting jobs. */
 public class JobService {
@@ -24,8 +26,8 @@ public class JobService {
         @Override
         public boolean isEligible(Job job, Student student) {
             return job.isOpen()
-                && job.isEligible(student.getCgpa())
-                && !job.hasApplicant(student.getId());
+                    && job.isEligible(student.getCgpa())
+                    && !job.hasApplicant(student.getId());
         }
     }
 
@@ -59,11 +61,27 @@ public class JobService {
         }
     }
 
-    public boolean createJob(int recruiterId, String title, String description,
-                             String location, String jobType,
-                             double stipend, int openings, double minCgpa, LocalDate deadline) {
-        Job job = JobFactory.create(recruiterId, title, description, location, jobType,
-            stipend, openings, minCgpa, deadline);
+    public boolean createJob(
+            int recruiterId,
+            String title,
+            String description,
+            String location,
+            String jobType,
+            double stipend,
+            int openings,
+            double minCgpa,
+            LocalDate deadline) {
+        Job job =
+                JobFactory.create(
+                        recruiterId,
+                        title,
+                        description,
+                        location,
+                        jobType,
+                        stipend,
+                        openings,
+                        minCgpa,
+                        deadline);
         boolean saved = JobDAO.saveJob(job);
         if (saved) {
             jobRepo.reload();
@@ -71,8 +89,17 @@ public class JobService {
         return saved;
     }
 
-    public boolean updateJob(int jobId, int recruiterId, String title, String description,
-                             String location, String jobType, double stipend, int openings, double minCgpa, LocalDate deadline)
+    public boolean updateJob(
+            int jobId,
+            int recruiterId,
+            String title,
+            String description,
+            String location,
+            String jobType,
+            double stipend,
+            int openings,
+            double minCgpa,
+            LocalDate deadline)
             throws JobNotFoundException, InvalidInputException {
         jobRepo.reload();
         Job job = jobRepo.findById(jobId);
@@ -80,9 +107,12 @@ public class JobService {
             return false;
         }
         if (job.getApplicantCount() > 0 && minCgpa > job.getMinCgpa()) {
-            throw new InvalidInputException("Cannot raise the minimum CGPA: " + job.getApplicantCount()
-                + " student(s) have already applied under the current requirement ("
-                + job.getMinCgpa() + ").");
+            throw new InvalidInputException(
+                    "Cannot raise the minimum CGPA: "
+                            + job.getApplicantCount()
+                            + " student(s) have already applied under the current requirement ("
+                            + job.getMinCgpa()
+                            + ").");
         }
         job.setTitle(title);
         job.setDescription(description);
@@ -110,7 +140,10 @@ public class JobService {
     }
 
     public void validateForApplication(int jobId, Student student)
-            throws JobNotFoundException, JobClosedException, IneligibleException, InvalidInputException {
+            throws JobNotFoundException,
+                    JobClosedException,
+                    IneligibleException,
+                    InvalidInputException {
         jobRepo.reload();
         Job job = jobRepo.findById(jobId);
         if (!job.isOpen()) {
@@ -194,12 +227,13 @@ public class JobService {
         for (Job job : jobRepo.findAll()) {
             ranked.add(new RankedItem<>(job, job.getApplicantCount()));
         }
-        ranked.sort(new Comparator<RankedItem<Job, Integer>>() {
-            @Override
-            public int compare(RankedItem<Job, Integer> a, RankedItem<Job, Integer> b) {
-                return Integer.compare(b.getMetric(), a.getMetric());
-            }
-        });
+        ranked.sort(
+                new Comparator<RankedItem<Job, Integer>>() {
+                    @Override
+                    public int compare(RankedItem<Job, Integer> a, RankedItem<Job, Integer> b) {
+                        return Integer.compare(b.getMetric(), a.getMetric());
+                    }
+                });
 
         System.out.println("\n===== TOP APPLIED JOBS =====");
         if (ranked.isEmpty()) {
@@ -208,8 +242,9 @@ public class JobService {
         }
         int rank = 1;
         for (RankedItem<Job, Integer> entry : ranked) {
-            System.out.printf("%d. [ID %d] %-28s - %d applicant(s)%n",
-                rank++, entry.getItem().getId(), entry.getItem().getTitle(), entry.getMetric());
+            System.out.printf(
+                    "%d. [ID %d] %-28s - %d applicant(s)%n",
+                    rank++, entry.getItem().getId(), entry.getItem().getTitle(), entry.getMetric());
         }
     }
 }

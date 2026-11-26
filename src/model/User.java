@@ -18,14 +18,33 @@ public abstract class User {
 
     public abstract String getDashboardTitle();
 
-    public int getId()         { return id; }
-    public String getName()    { return name; }
-    public String getEmail()   { return email; }
-    public String getPassword(){ return password; }
-    public String getRole()    { return role; }
+    public int getId() {
+        return id;
+    }
 
-    public void setName(String name)         { this.name = name; }
-    public void setPassword(String password) { this.password = password; }
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
 
     public boolean checkPassword(String password) {
         return this.password.equals(password);

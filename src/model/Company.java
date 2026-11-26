@@ -14,10 +14,21 @@ public class Company {
         this.description = description;
     }
 
-    public int getId()             { return id; }
-    public String getName()        { return name; }
-    public String getLocation()    { return location; }
-    public String getDescription() { return description; }
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 
     public void displayDetails() {
         System.out.println("\n----- Company Details -----");

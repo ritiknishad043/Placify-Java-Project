@@ -2,7 +2,6 @@ package model;
 
 import java.time.LocalDate;
 
-
 /** Represents a student's application to a job posting. */
 public class Application {
     private int id;
@@ -19,8 +18,8 @@ public class Application {
     private String resumeUrl;
     private String jobTitle;
 
-    public Application(int id, int studentId, int jobId,
-                       LocalDate appliedDate, ApplicationStatus status) {
+    public Application(
+            int id, int studentId, int jobId, LocalDate appliedDate, ApplicationStatus status) {
         this.id = id;
         this.studentId = studentId;
         this.jobId = jobId;
@@ -28,16 +27,41 @@ public class Application {
         this.status = status != null ? status : ApplicationStatus.APPLIED;
     }
 
-    public int getId()                  { return id; }
-    public int getStudentId()           { return studentId; }
-    public int getJobId()               { return jobId; }
-    public LocalDate getAppliedDate()   { return appliedDate; }
-    public ApplicationStatus getStatus(){ return status; }
-    public String getStudentName()      { return studentName; }
-    public String getJobTitle()         { return jobTitle; }
+    public int getId() {
+        return id;
+    }
 
-    public void setDetails(String studentName, String branch, double cgpa,
-                           String skills, String resumeUrl, String jobTitle) {
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public int getJobId() {
+        return jobId;
+    }
+
+    public LocalDate getAppliedDate() {
+        return appliedDate;
+    }
+
+    public ApplicationStatus getStatus() {
+        return status;
+    }
+
+    public String getStudentName() {
+        return studentName;
+    }
+
+    public String getJobTitle() {
+        return jobTitle;
+    }
+
+    public void setDetails(
+            String studentName,
+            String branch,
+            double cgpa,
+            String skills,
+            String resumeUrl,
+            String jobTitle) {
         this.studentName = studentName;
         this.studentBranch = branch;
         this.studentCgpa = cgpa;
@@ -59,7 +83,9 @@ public class Application {
     public void displayForStudent() {
         System.out.println("\n----- Application -----");
         System.out.println("Application ID : " + id);
-        System.out.println("Job            : " + (jobTitle != null ? jobTitle + " (ID " + jobId + ")" : "ID " + jobId));
+        System.out.println(
+                "Job            : "
+                        + (jobTitle != null ? jobTitle + " (ID " + jobId + ")" : "ID " + jobId));
         System.out.println("Applied Date   : " + appliedDate);
         System.out.println("Status         : " + status);
     }
@@ -71,18 +97,29 @@ public class Application {
         if (studentName != null) {
             System.out.println("Student        : " + studentName + " (ID " + studentId + ")");
             System.out.println("Branch / CGPA  : " + studentBranch + " / " + studentCgpa);
-            System.out.println("Skills         : " + (studentSkills == null || studentSkills.isEmpty() ? "-" : studentSkills));
+            System.out.println(
+                    "Skills         : "
+                            + (studentSkills == null || studentSkills.isEmpty()
+                                    ? "-"
+                                    : studentSkills));
             System.out.println("Resume         : " + (resumeUrl == null ? "-" : resumeUrl));
         } else {
             System.out.println("Student ID     : " + studentId);
         }
-        System.out.println("Job            : " + (jobTitle != null ? jobTitle + " (ID " + jobId + ")" : "ID " + jobId));
+        System.out.println(
+                "Job            : "
+                        + (jobTitle != null ? jobTitle + " (ID " + jobId + ")" : "ID " + jobId));
         System.out.println("Applied Date   : " + appliedDate);
         System.out.println("Status         : " + status);
     }
 
     @Override
     public String toString() {
-        return "Application ID: " + id + " | Job: " + (jobTitle != null ? jobTitle : "ID " + jobId) + " | Status: " + status;
+        return "Application ID: "
+                + id
+                + " | Job: "
+                + (jobTitle != null ? jobTitle : "ID " + jobId)
+                + " | Status: "
+                + status;
     }
 }

@@ -1,20 +1,23 @@
 package ui;
 
-import java.util.List;
-import java.util.Scanner;
-
 import dao.ApplicationDAO;
 import dao.UserDAO;
+
 import exception.IneligibleException;
 import exception.InvalidInputException;
 import exception.JobClosedException;
 import exception.JobNotFoundException;
+
 import model.Application;
 import model.Student;
 import model.User;
+
 import service.ApplicationQueue;
 import service.ApplicationTask;
 import service.JobService;
+
+import java.util.List;
+import java.util.Scanner;
 
 /** Console portal and dashboard for student users. */
 public class StudentMenu {
@@ -108,7 +111,7 @@ public class StudentMenu {
         while (true) {
             double latestCgpa = UserDAO.loadCgpa(student.getId());
             if (latestCgpa >= 0) {
-                student.setCgpa(latestCgpa);   // the admin may have changed it since login
+                student.setCgpa(latestCgpa); // the admin may have changed it since login
             }
             System.out.println("\n===== " + student.getDashboardTitle() + " =====");
             System.out.println("1. My Profile");
@@ -161,7 +164,10 @@ public class StudentMenu {
 
         try {
             jobService.validateForApplication(jobId, student);
-        } catch (JobNotFoundException | JobClosedException | IneligibleException | InvalidInputException e) {
+        } catch (JobNotFoundException
+                | JobClosedException
+                | IneligibleException
+                | InvalidInputException e) {
             System.out.println(e.getMessage());
             return;
         }
@@ -180,7 +186,8 @@ public class StudentMenu {
         }
 
         if (task.isSuccess()) {
-            System.out.println("Application processed successfully for Student ID: " + student.getId());
+            System.out.println(
+                    "Application processed successfully for Student ID: " + student.getId());
         } else {
             System.out.println("Application processing failed for Student ID: " + student.getId());
         }
@@ -198,7 +205,9 @@ public class StudentMenu {
     }
 
     private static void withdrawApplication(Student student) {
-        int appId = Main.promptPositiveInt("Enter Application ID to withdraw: ", "Invalid Application ID!");
+        int appId =
+                Main.promptPositiveInt(
+                        "Enter Application ID to withdraw: ", "Invalid Application ID!");
         if (appId == -1) return;
 
         if (ApplicationDAO.withdrawApplication(appId, student.getId())) {

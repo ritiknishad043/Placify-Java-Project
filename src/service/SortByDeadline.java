@@ -1,8 +1,8 @@
 package service;
 
-import java.util.Comparator;
-
 import model.Job;
+
+import java.util.Comparator;
 
 /** Orders jobs by deadline, earliest first (jobs without a deadline last). */
 public class SortByDeadline implements Comparator<Job> {

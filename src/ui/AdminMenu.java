@@ -1,22 +1,24 @@
 package ui;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
-
 import dao.ActivityLogDAO;
 import dao.ApplicationDAO;
 import dao.CompanyDAO;
 import dao.JobDAO;
 import dao.UserDAO;
+
 import model.Application;
 import model.ApplicationStatus;
 import model.Company;
 import model.Job;
 import model.Recruiter;
 import model.Student;
+
 import service.JobService;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
 
 /** Admin menu for inspecting users, companies, placement stats, and reports. */
 public class AdminMenu {
@@ -59,20 +61,46 @@ public class AdminMenu {
 
             String choice = sc.nextLine().trim();
             switch (choice) {
-                case "1": viewAllStudents(); break;
-                case "2": viewAllRecruiters(); break;
-                case "3": viewCompanies(); break;
-                case "4": addCompany(sc); break;
-                case "5": jobService.displayAllJobs(); break;
-                case "6": viewPlacementStats(); break;
-                case "7": jobService.showTopAppliedJobs(); break;
-                case "8": viewInactiveStudents(); break;
-                case "9": viewRecentApplications(); break;
-                case "10": viewActivityLog(); break;
-                case "11": removeUser(); break;
-                case "12": updateStudentCgpa(); break;
-                case "13": return;
-                default: System.out.println("Invalid choice!");
+                case "1":
+                    viewAllStudents();
+                    break;
+                case "2":
+                    viewAllRecruiters();
+                    break;
+                case "3":
+                    viewCompanies();
+                    break;
+                case "4":
+                    addCompany(sc);
+                    break;
+                case "5":
+                    jobService.displayAllJobs();
+                    break;
+                case "6":
+                    viewPlacementStats();
+                    break;
+                case "7":
+                    jobService.showTopAppliedJobs();
+                    break;
+                case "8":
+                    viewInactiveStudents();
+                    break;
+                case "9":
+                    viewRecentApplications();
+                    break;
+                case "10":
+                    viewActivityLog();
+                    break;
+                case "11":
+                    removeUser();
+                    break;
+                case "12":
+                    updateStudentCgpa();
+                    break;
+                case "13":
+                    return;
+                default:
+                    System.out.println("Invalid choice!");
             }
         }
     }
@@ -84,10 +112,18 @@ public class AdminMenu {
             System.out.println("No students registered.");
             return;
         }
-        System.out.printf("%-4s %-18s %-24s %-8s %-6s %s%n", "ID", "Name", "Email", "Branch", "CGPA", "Skills");
+        System.out.printf(
+                "%-4s %-18s %-24s %-8s %-6s %s%n",
+                "ID", "Name", "Email", "Branch", "CGPA", "Skills");
         for (Student s : students) {
-            System.out.printf("%-4d %-18s %-24s %-8s %-6.2f %s%n",
-                s.getId(), s.getName(), s.getEmail(), s.getBranch(), s.getCgpa(), s.getSkills());
+            System.out.printf(
+                    "%-4d %-18s %-24s %-8s %-6.2f %s%n",
+                    s.getId(),
+                    s.getName(),
+                    s.getEmail(),
+                    s.getBranch(),
+                    s.getCgpa(),
+                    s.getSkills());
         }
     }
 
@@ -98,10 +134,12 @@ public class AdminMenu {
             System.out.println("No recruiters registered.");
             return;
         }
-        System.out.printf("%-4s %-18s %-24s %-10s %s%n", "ID", "Name", "Email", "CompanyID", "Designation");
+        System.out.printf(
+                "%-4s %-18s %-24s %-10s %s%n", "ID", "Name", "Email", "CompanyID", "Designation");
         for (Recruiter r : recruiters) {
-            System.out.printf("%-4d %-18s %-24s %-10d %s%n",
-                r.getId(), r.getName(), r.getEmail(), r.getCompanyId(), r.getDesignation());
+            System.out.printf(
+                    "%-4d %-18s %-24s %-10d %s%n",
+                    r.getId(), r.getName(), r.getEmail(), r.getCompanyId(), r.getDesignation());
         }
     }
 
@@ -153,9 +191,24 @@ public class AdminMenu {
         System.out.println("Students       : " + students.size());
         System.out.println("Recruiters     : " + recruiters.size());
         System.out.println("Companies      : " + companies.size());
-        System.out.println("Total Jobs     : " + jobs.size() + " (Open: " + openJobs + ", Closed: " + closedJobs + ")");
-        System.out.println("Applications   : " + apps.size()
-            + " (Applied: " + applied + ", Shortlisted: " + shortlisted + ", Rejected: " + rejected + ")");
+        System.out.println(
+                "Total Jobs     : "
+                        + jobs.size()
+                        + " (Open: "
+                        + openJobs
+                        + ", Closed: "
+                        + closedJobs
+                        + ")");
+        System.out.println(
+                "Applications   : "
+                        + apps.size()
+                        + " (Applied: "
+                        + applied
+                        + ", Shortlisted: "
+                        + shortlisted
+                        + ", Rejected: "
+                        + rejected
+                        + ")");
     }
 
     private static void viewInactiveStudents() {
@@ -170,7 +223,16 @@ public class AdminMenu {
         boolean any = false;
         for (Student s : students) {
             if (appCounts.getOrDefault(s.getId(), 0) == 0) {
-                System.out.println("  [" + s.getId() + "] " + s.getName() + " (" + s.getBranch() + ", CGPA " + s.getCgpa() + ")");
+                System.out.println(
+                        "  ["
+                                + s.getId()
+                                + "] "
+                                + s.getName()
+                                + " ("
+                                + s.getBranch()
+                                + ", CGPA "
+                                + s.getCgpa()
+                                + ")");
                 any = true;
             }
         }
@@ -188,8 +250,17 @@ public class AdminMenu {
             int count = 0;
             for (int i = apps.size() - 1; i >= 0 && count < 5; i--, count++) {
                 Application app = apps.get(i);
-                System.out.println("  [App #" + app.getId() + "] " + app.getStudentName()
-                    + " -> " + app.getJobTitle() + " (" + app.getStatus() + ") on " + app.getAppliedDate());
+                System.out.println(
+                        "  [App #"
+                                + app.getId()
+                                + "] "
+                                + app.getStudentName()
+                                + " -> "
+                                + app.getJobTitle()
+                                + " ("
+                                + app.getStatus()
+                                + ") on "
+                                + app.getAppliedDate());
             }
         }
     }
@@ -230,8 +301,15 @@ public class AdminMenu {
             cgpa = Main.round2(cgpa);
             if (UserDAO.updateStudentCgpa(studentId, cgpa)) {
                 System.out.println("CGPA updated.");
-                addActivity("Changed CGPA of student " + studentId + " (" + target.getName()
-                    + ") from " + target.getCgpa() + " to " + cgpa);
+                addActivity(
+                        "Changed CGPA of student "
+                                + studentId
+                                + " ("
+                                + target.getName()
+                                + ") from "
+                                + target.getCgpa()
+                                + " to "
+                                + cgpa);
             }
         } catch (NumberFormatException e) {
             System.out.println("Please enter a valid number!");
@@ -247,7 +325,8 @@ public class AdminMenu {
             System.out.println("User not found.");
             return;
         }
-        System.out.println("This will permanently remove " + who + " and all their applications/jobs.");
+        System.out.println(
+                "This will permanently remove " + who + " and all their applications/jobs.");
         System.out.print("Type 'DELETE' to confirm: ");
         if (!Main.sc.nextLine().trim().equals("DELETE")) {
             System.out.println("Cancelled.");
