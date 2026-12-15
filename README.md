@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Placify (Java console app, JDBC + MySQL)
 
 ## Setup
@@ -39,3 +40,6 @@ Linux/macOS: `./build.sh` then `./run.sh`
 - Applying takes one opening; withdrawing or a recruiter rejecting gives it back.
 - Only the admin can change a student's CGPA (menu option 13).
 - A job that already has applicants can't have its minimum CGPA raised, and deleting it asks for confirmation.
+=======
+# Placify-Java-Project
+>>>>>>> 49ae843ea1a2e46334f4e1e2eb24ed0c6328f636
