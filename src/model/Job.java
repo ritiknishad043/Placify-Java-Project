@@ -32,26 +32,58 @@ public class Job implements Comparable<Job> {
         this.deadline = deadline;
     }
 
-    public int getId()             { return id; }
-    public int getRecruiterId()    { return recruiterId; }
-    public String getTitle()       { return title; }
-    public String getDescription() { return description; }
-    public String getLocation()    { return location; }
-    public String getJobType()     { return jobType; }
-    public double getStipend()     { return stipend; }
-    public int getOpenings()       { return openings; }
-    public double getMinCgpa()     { return minCgpa; }
-    public LocalDate getDeadline() { return deadline; }
+    public int getId(){ 
+        return id; 
+    }
+    public int getRecruiterId(){ return recruiterId; }
+    public String getTitle(){ return title; }
+    public String getDescription(){ 
+        return description; 
+    }
+    public String getLocation(){ 
+        return location; 
+    }
+    public String getJobType(){ 
+        return jobType; 
+    }
+    public double getStipend(){ 
+        return stipend; 
+    }
+    public int getOpenings(){ 
+        return openings; 
+    }
+    public double getMinCgpa(){ 
+        return minCgpa; 
+    }
+    public LocalDate getDeadline(){ 
+        return deadline; 
+    }
 
-    public void setId(int id)                    { this.id = id; }
-    public void setTitle(String title)           { this.title = title; }
-    public void setDescription(String desc)      { this.description = desc; }
-    public void setLocation(String location)     { this.location = location; }
-    public void setJobType(String jobType)       { this.jobType = jobType; }
-    public void setStipend(double stipend)       { this.stipend = stipend; }
-    public void setOpenings(int openings)        { this.openings = openings; }
-    public void setMinCgpa(double minCgpa)       { this.minCgpa = minCgpa; }
-    public void setDeadline(LocalDate deadline)  { this.deadline = deadline; }
+    public void setId(int id){ this.id = id; }
+    public void setTitle(String title){ 
+        this.title = title; 
+    }
+    public void setDescription(String desc){ 
+        this.description = desc; 
+    }
+    public void setLocation(String location){ 
+        this.location = location; 
+    }
+    public void setJobType(String jobType){ 
+        this.jobType = jobType; 
+    }
+    public void setStipend(double stipend){ 
+        this.stipend = stipend; 
+    }
+    public void setOpenings(int openings){ 
+        this.openings = openings; 
+    }
+    public void setMinCgpa(double minCgpa){ 
+        this.minCgpa = minCgpa; 
+    }
+    public void setDeadline(LocalDate deadline){ 
+        this.deadline = deadline; 
+    }
 
     public JobStatus getStatus() {
         return isOpen() ? JobStatus.OPEN : JobStatus.CLOSED;
