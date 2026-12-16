@@ -1,12 +1,12 @@
 package dao;
 
+import model.Job;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import model.Job;
 
 /** Database access for job postings. */
 public class JobDAO {
@@ -15,9 +15,12 @@ public class JobDAO {
             System.out.println("Job posting failed: Deadline cannot be null!");
             return false;
         }
-        String sql = "INSERT INTO jobs (recruiter_id, title, description, location, job_type, stipend, openings, min_cgpa, deadline) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql =
+                "INSERT INTO jobs (recruiter_id, title, description, location, job_type, stipend,"
+                    + " openings, min_cgpa, deadline) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+                PreparedStatement ps =
+                        conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             ps.setInt(1, job.getRecruiterId());
             ps.setString(2, job.getTitle());
             ps.setString(3, job.getDescription());
@@ -41,10 +44,12 @@ public class JobDAO {
     }
 
     public static boolean updateJob(Job job) {
-        String sql = "UPDATE jobs SET title = ?, description = ?, location = ?, job_type = ?, stipend = ?, openings = ?, min_cgpa = ?, deadline = ? "
-                   + "WHERE id = ? AND recruiter_id = ?";
+        String sql =
+                "UPDATE jobs SET title = ?, description = ?, location = ?, job_type = ?, stipend ="
+                    + " ?, openings = ?, min_cgpa = ?, deadline = ? WHERE id = ? AND recruiter_id ="
+                    + " ?";
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, job.getTitle());
             ps.setString(2, job.getDescription());
             ps.setString(3, job.getLocation());
@@ -66,7 +71,9 @@ public class JobDAO {
         try (Connection conn = DBConnection.getConnection()) {
             conn.setAutoCommit(false);
             try {
-                try (PreparedStatement check = conn.prepareStatement("SELECT id FROM jobs WHERE id = ? AND recruiter_id = ?")) {
+                try (PreparedStatement check =
+                        conn.prepareStatement(
+                                "SELECT id FROM jobs WHERE id = ? AND recruiter_id = ?")) {
                     check.setInt(1, jobId);
                     check.setInt(2, recruiterId);
                     try (ResultSet rs = check.executeQuery()) {
@@ -76,12 +83,15 @@ public class JobDAO {
                         }
                     }
                 }
-                try (PreparedStatement delApps = conn.prepareStatement("DELETE FROM applications WHERE job_id = ?")) {
+                try (PreparedStatement delApps =
+                        conn.prepareStatement("DELETE FROM applications WHERE job_id = ?")) {
                     delApps.setInt(1, jobId);
                     delApps.executeUpdate();
                 }
                 int deleted;
-                try (PreparedStatement delJob = conn.prepareStatement("DELETE FROM jobs WHERE id = ? AND recruiter_id = ?")) {
+                try (PreparedStatement delJob =
+                        conn.prepareStatement(
+                                "DELETE FROM jobs WHERE id = ? AND recruiter_id = ?")) {
                     delJob.setInt(1, jobId);
                     delJob.setInt(2, recruiterId);
                     deleted = delJob.executeUpdate();
@@ -89,7 +99,10 @@ public class JobDAO {
                 conn.commit();
                 return deleted > 0;
             } catch (SQLException ex) {
-                try { conn.rollback(); } catch (SQLException ignore) {}
+                try {
+                    conn.rollback();
+                } catch (SQLException ignore) {
+                }
                 throw ex;
             }
         } catch (SQLException e) {
@@ -102,27 +115,28 @@ public class JobDAO {
         List<Job> jobs = new ArrayList<>();
         Map<Integer, Job> byId = new HashMap<>();
         try (Connection conn = DBConnection.getConnection();
-             Statement stmt = conn.createStatement()) {
+                Statement stmt = conn.createStatement()) {
             try (ResultSet rs = stmt.executeQuery("SELECT * FROM jobs ORDER BY id")) {
                 while (rs.next()) {
                     Date deadlineDate = rs.getDate("deadline");
-                    Job job = new Job(
-                        rs.getInt("id"),
-                        rs.getInt("recruiter_id"),
-                        rs.getString("title"),
-                        rs.getString("description"),
-                        rs.getString("location"),
-                        rs.getString("job_type"),
-                        rs.getDouble("stipend"),
-                        rs.getInt("openings"),
-                        rs.getDouble("min_cgpa"),
-                        deadlineDate != null ? deadlineDate.toLocalDate() : null
-                    );
+                    Job job =
+                            new Job(
+                                    rs.getInt("id"),
+                                    rs.getInt("recruiter_id"),
+                                    rs.getString("title"),
+                                    rs.getString("description"),
+                                    rs.getString("location"),
+                                    rs.getString("job_type"),
+                                    rs.getDouble("stipend"),
+                                    rs.getInt("openings"),
+                                    rs.getDouble("min_cgpa"),
+                                    deadlineDate != null ? deadlineDate.toLocalDate() : null);
                     jobs.add(job);
                     byId.put(job.getId(), job);
                 }
             }
-            try (ResultSet rs = stmt.executeQuery("SELECT job_id, student_id FROM applications ORDER BY id")) {
+            try (ResultSet rs =
+                    stmt.executeQuery("SELECT job_id, student_id FROM applications ORDER BY id")) {
                 while (rs.next()) {
                     Job job = byId.get(rs.getInt("job_id"));
                     if (job != null) {
@@ -138,8 +152,9 @@ public class JobDAO {
 
     /** Adds delta (+1 or -1) to a job's openings, never below zero. */
     static void changeOpenings(Connection conn, int jobId, int delta) throws SQLException {
-        try (PreparedStatement ps = conn.prepareStatement(
-                "UPDATE jobs SET openings = GREATEST(openings + ?, 0) WHERE id = ?")) {
+        try (PreparedStatement ps =
+                conn.prepareStatement(
+                        "UPDATE jobs SET openings = GREATEST(openings + ?, 0) WHERE id = ?")) {
             ps.setInt(1, delta);
             ps.setInt(2, jobId);
             ps.executeUpdate();

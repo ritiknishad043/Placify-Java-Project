@@ -10,8 +10,13 @@ public class RankedItem<K, V> {
         this.metric = metric;
     }
 
-    public K getItem()   { return item; }
-    public V getMetric() { return metric; }
+    public K getItem() {
+        return item;
+    }
+
+    public V getMetric() {
+        return metric;
+    }
 
     @Override
     public String toString() {

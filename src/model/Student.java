@@ -11,8 +11,7 @@ public class Student extends User {
     private Integer batch;
     private String resumeUrl;
 
-    public Student(int id, String name, String email, String password,
-                   String branch, double cgpa){
+    public Student(int id, String name, String email, String password, String branch, double cgpa) {
         super(id, name, email, password, "STUDENT");
         this.branch = branch;
         this.cgpa = cgpa;
@@ -20,38 +19,44 @@ public class Student extends User {
     }
 
     @Override
-    public String getDashboardTitle(){
+    public String getDashboardTitle() {
         return "STUDENT DASHBOARD";
     }
 
-    public String getBranch(){
+    public String getBranch() {
         return branch;
     }
-    public double getCgpa(){
-        return cgpa; 
-    }
-    public LinkedHashSet<String> getSkills(){
-        return skills; 
+
+    public double getCgpa() {
+        return cgpa;
     }
 
-    public String getPhone(){
+    public LinkedHashSet<String> getSkills() {
+        return skills;
+    }
+
+    public String getPhone() {
         return phone;
     }
-    public Integer getBatch(){
+
+    public Integer getBatch() {
         return batch;
     }
-    public String getResumeUrl(){
-        return resumeUrl; 
+
+    public String getResumeUrl() {
+        return resumeUrl;
     }
 
-    public void setPhone(String phone){ 
-        this.phone = phone; 
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
-    public void setBatch(Integer batch){ 
-        this.batch = batch; 
+
+    public void setBatch(Integer batch) {
+        this.batch = batch;
     }
-    public void setResumeUrl(String resumeUrl){ 
-        this.resumeUrl = resumeUrl; 
+
+    public void setResumeUrl(String resumeUrl) {
+        this.resumeUrl = resumeUrl;
     }
 
     /** Phone must be 10 digits. */
@@ -64,11 +69,12 @@ public class Student extends User {
         return year >= 2000 && year <= 2100;
     }
 
-    public void setCgpa(double cgpa){ 
-        this.cgpa = cgpa; 
+    public void setCgpa(double cgpa) {
+        this.cgpa = cgpa;
     }
-    public void setBranch(String branch){ 
-        this.branch = branch; 
+
+    public void setBranch(String branch) {
+        this.branch = branch;
     }
 
     public void addSkill(String skill) {

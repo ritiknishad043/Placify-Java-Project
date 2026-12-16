@@ -1,13 +1,15 @@
 package service;
 
+import dao.JobDAO;
+
+import exception.JobNotFoundException;
+
+import model.Job;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import dao.JobDAO;
-import exception.JobNotFoundException;
-import model.Job;
 
 /** Repository managing Job records in memory and syncing with JobDAO. */
 public class JobRepository {

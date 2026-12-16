@@ -1,15 +1,17 @@
 package ui;
 
-import java.util.List;
-import java.util.Scanner;
-
 import dao.DBConnection;
 import dao.UserDAO;
+
 import model.Application;
 import model.ApplicationStatus;
 import model.User;
+
 import service.JobRepository;
 import service.JobService;
+
+import java.util.List;
+import java.util.Scanner;
 
 /** Entry point and shared console helpers for the Placify application. */
 public class Main {
@@ -26,7 +28,8 @@ public class Main {
             DBConnection.getConnection().close();
         } catch (java.sql.SQLException e) {
             System.out.println("Cannot connect to MySQL: " + e.getMessage());
-            System.out.println("Check config/db.properties and run sql/schema.sql + sql/seed.sql first.");
+            System.out.println(
+                    "Check config/db.properties and run sql/schema.sql + sql/seed.sql first.");
             return;
         }
 
@@ -93,10 +96,17 @@ public class Main {
         System.out.print("Enter choice: ");
         String choice = sc.nextLine().trim();
         switch (choice) {
-            case "1": service.sortById(); break;
-            case "2": service.sortByStipend(); break;
-            case "3": service.sortByDeadline(); break;
-            default: System.out.println("Invalid choice!");
+            case "1":
+                service.sortById();
+                break;
+            case "2":
+                service.sortByStipend();
+                break;
+            case "3":
+                service.sortByDeadline();
+                break;
+            default:
+                System.out.println("Invalid choice!");
         }
     }
 
@@ -107,7 +117,8 @@ public class Main {
         }
         System.out.print("Enter status (APPLIED/SHORTLISTED/REJECTED): ");
         try {
-            ApplicationStatus target = ApplicationStatus.valueOf(sc.nextLine().trim().toUpperCase());
+            ApplicationStatus target =
+                    ApplicationStatus.valueOf(sc.nextLine().trim().toUpperCase());
             boolean found = false;
             for (Application app : apps) {
                 if (app.getStatus() == target) {

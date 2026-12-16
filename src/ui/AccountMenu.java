@@ -1,11 +1,12 @@
 package ui;
 
-import java.util.Scanner;
-
 import dao.UserDAO;
+
 import model.Recruiter;
 import model.Student;
 import model.User;
+
+import java.util.Scanner;
 
 /** Shared account management menu for logged-in students and recruiters. */
 public class AccountMenu {
@@ -112,7 +113,8 @@ public class AccountMenu {
             System.out.print("New resume link (blank to keep): ");
             String resume = sc.nextLine().trim();
 
-            System.out.print("Skills, comma-separated (replaces your current list, blank to keep): ");
+            System.out.print(
+                    "Skills, comma-separated (replaces your current list, blank to keep): ");
             String skillLine = sc.nextLine().trim();
             if (!skillLine.isEmpty()) {
                 student.getSkills().clear();

@@ -12,8 +12,13 @@ public class ApplicationTask implements Runnable {
         this.queue = queue;
     }
 
-    public boolean isSuccess() { return success; }
-    public int getStudentId()  { return studentId; }
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public int getStudentId() {
+        return studentId;
+    }
 
     @Override
     public void run() {
@@ -25,8 +30,10 @@ public class ApplicationTask implements Runnable {
         studentId = Integer.parseInt(parts[0]);
         int jobId = Integer.parseInt(parts[1]);
 
-        System.out.println(Thread.currentThread().getName()
-            + " is processing application for Student ID: " + studentId);
+        System.out.println(
+                Thread.currentThread().getName()
+                        + " is processing application for Student ID: "
+                        + studentId);
         success = ApplicationDAO.applyForJob(studentId, jobId);
     }
 }

@@ -1,13 +1,13 @@
 package dao;
 
+import model.Application;
+import model.ApplicationStatus;
+
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
-
-import model.Application;
-import model.ApplicationStatus;
 
 /** Database access for job applications: apply, withdraw, status changes and listings. */
 public class ApplicationDAO {
@@ -23,7 +23,8 @@ public class ApplicationDAO {
             conn.setAutoCommit(false);
             try {
                 double cgpa;
-                try (PreparedStatement ps = conn.prepareStatement("SELECT cgpa FROM students WHERE user_id = ?")) {
+                try (PreparedStatement ps =
+                        conn.prepareStatement("SELECT cgpa FROM students WHERE user_id = ?")) {
                     ps.setInt(1, studentId);
                     try (ResultSet rs = ps.executeQuery()) {
                         if (!rs.next()) {
@@ -38,8 +39,10 @@ public class ApplicationDAO {
                 int openings;
                 double minCgpa;
                 Date deadline;
-                try (PreparedStatement ps = conn.prepareStatement(
-                        "SELECT openings, min_cgpa, deadline FROM jobs WHERE id = ? FOR UPDATE")) {
+                try (PreparedStatement ps =
+                        conn.prepareStatement(
+                                "SELECT openings, min_cgpa, deadline FROM jobs WHERE id = ? FOR"
+                                    + " UPDATE")) {
                     ps.setInt(1, jobId);
                     try (ResultSet rs = ps.executeQuery()) {
                         if (!rs.next()) {
@@ -53,7 +56,9 @@ public class ApplicationDAO {
                     }
                 }
 
-                if (openings <= 0 || deadline == null || deadline.toLocalDate().isBefore(LocalDate.now())) {
+                if (openings <= 0
+                        || deadline == null
+                        || deadline.toLocalDate().isBefore(LocalDate.now())) {
                     System.out.println("Job is closed!");
                     conn.rollback();
                     return false;
@@ -64,8 +69,10 @@ public class ApplicationDAO {
                     return false;
                 }
 
-                try (PreparedStatement ps = conn.prepareStatement(
-                        "INSERT INTO applications (student_id, job_id, applied_date, status) VALUES (?, ?, ?, ?)")) {
+                try (PreparedStatement ps =
+                        conn.prepareStatement(
+                                "INSERT INTO applications (student_id, job_id, applied_date,"
+                                    + " status) VALUES (?, ?, ?, ?)")) {
                     ps.setInt(1, studentId);
                     ps.setInt(2, jobId);
                     ps.setDate(3, Date.valueOf(LocalDate.now()));
@@ -77,7 +84,10 @@ public class ApplicationDAO {
                 System.out.println("Application submitted successfully!");
                 return true;
             } catch (SQLException ex) {
-                try { conn.rollback(); } catch (SQLException ignore) {}
+                try {
+                    conn.rollback();
+                } catch (SQLException ignore) {
+                }
                 throw ex;
             }
         } catch (SQLException e) {
@@ -97,8 +107,10 @@ public class ApplicationDAO {
             conn.setAutoCommit(false);
             try {
                 int jobId = -1;
-                try (PreparedStatement ps = conn.prepareStatement(
-                        "SELECT job_id FROM applications WHERE id = ? AND student_id = ? AND status = 'APPLIED'")) {
+                try (PreparedStatement ps =
+                        conn.prepareStatement(
+                                "SELECT job_id FROM applications WHERE id = ? AND student_id = ?"
+                                    + " AND status = 'APPLIED'")) {
                     ps.setInt(1, applicationId);
                     ps.setInt(2, studentId);
                     try (ResultSet rs = ps.executeQuery()) {
@@ -109,7 +121,8 @@ public class ApplicationDAO {
                     conn.rollback();
                     return false;
                 }
-                try (PreparedStatement ps = conn.prepareStatement("DELETE FROM applications WHERE id = ?")) {
+                try (PreparedStatement ps =
+                        conn.prepareStatement("DELETE FROM applications WHERE id = ?")) {
                     ps.setInt(1, applicationId);
                     ps.executeUpdate();
                 }
@@ -117,7 +130,10 @@ public class ApplicationDAO {
                 conn.commit();
                 return true;
             } catch (SQLException ex) {
-                try { conn.rollback(); } catch (SQLException ignore) {}
+                try {
+                    conn.rollback();
+                } catch (SQLException ignore) {
+                }
                 throw ex;
             }
         } catch (SQLException e) {
@@ -128,23 +144,26 @@ public class ApplicationDAO {
 
     /** Every listing joins student and job details so menus can show names instead of bare IDs. */
     private static final String APPLICATION_SELECT =
-        "SELECT a.*, u.name AS student_name, s.branch, s.cgpa, s.skills, s.resume_url, j.title AS job_title "
-      + "FROM applications a "
-      + "JOIN users u ON a.student_id = u.id "
-      + "JOIN students s ON s.user_id = u.id "
-      + "JOIN jobs j ON a.job_id = j.id ";
+            "SELECT a.*, u.name AS student_name, s.branch, s.cgpa, s.skills, s.resume_url, j.title"
+                + " AS job_title FROM applications a JOIN users u ON a.student_id = u.id JOIN"
+                + " students s ON s.user_id = u.id JOIN jobs j ON a.job_id = j.id ";
 
     private static Application readApplication(ResultSet rs) throws SQLException {
         Date appliedDate = rs.getDate("applied_date");
-        Application app = new Application(
-            rs.getInt("id"),
-            rs.getInt("student_id"),
-            rs.getInt("job_id"),
-            appliedDate != null ? appliedDate.toLocalDate() : LocalDate.now(),
-            ApplicationStatus.valueOf(rs.getString("status"))
-        );
-        app.setDetails(rs.getString("student_name"), rs.getString("branch"), rs.getDouble("cgpa"),
-            rs.getString("skills"), rs.getString("resume_url"), rs.getString("job_title"));
+        Application app =
+                new Application(
+                        rs.getInt("id"),
+                        rs.getInt("student_id"),
+                        rs.getInt("job_id"),
+                        appliedDate != null ? appliedDate.toLocalDate() : LocalDate.now(),
+                        ApplicationStatus.valueOf(rs.getString("status")));
+        app.setDetails(
+                rs.getString("student_name"),
+                rs.getString("branch"),
+                rs.getDouble("cgpa"),
+                rs.getString("skills"),
+                rs.getString("resume_url"),
+                rs.getString("job_title"));
         return app;
     }
 
@@ -152,7 +171,7 @@ public class ApplicationDAO {
         List<Application> list = new ArrayList<>();
         String sql = APPLICATION_SELECT + "WHERE a.student_id = ? ORDER BY a.id";
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, studentId);
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -169,7 +188,7 @@ public class ApplicationDAO {
         List<Application> list = new ArrayList<>();
         String sql = APPLICATION_SELECT + "WHERE a.job_id = ? AND j.recruiter_id = ? ORDER BY a.id";
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
+                PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setInt(1, jobId);
             ps.setInt(2, recruiterId);
             try (ResultSet rs = ps.executeQuery()) {
@@ -187,8 +206,8 @@ public class ApplicationDAO {
         List<Application> list = new ArrayList<>();
         String sql = APPLICATION_SELECT + "ORDER BY a.id";
         try (Connection conn = DBConnection.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 list.add(readApplication(rs));
             }
@@ -198,7 +217,8 @@ public class ApplicationDAO {
         return list;
     }
 
-    public static boolean updateApplicationStatus(int applicationId, int recruiterId, ApplicationStatus status) {
+    public static boolean updateApplicationStatus(
+            int applicationId, int recruiterId, ApplicationStatus status) {
         if (status != ApplicationStatus.SHORTLISTED && status != ApplicationStatus.REJECTED) {
             System.out.println("Invalid status!");
             return false;
@@ -208,9 +228,11 @@ public class ApplicationDAO {
             try {
                 int jobId = -1;
                 String oldStatus = null;
-                try (PreparedStatement ps = conn.prepareStatement(
-                        "SELECT a.job_id, a.status FROM applications a JOIN jobs j ON a.job_id = j.id "
-                      + "WHERE a.id = ? AND j.recruiter_id = ? FOR UPDATE")) {
+                try (PreparedStatement ps =
+                        conn.prepareStatement(
+                                "SELECT a.job_id, a.status FROM applications a JOIN jobs j ON"
+                                    + " a.job_id = j.id WHERE a.id = ? AND j.recruiter_id = ? FOR"
+                                    + " UPDATE")) {
                     ps.setInt(1, applicationId);
                     ps.setInt(2, recruiterId);
                     try (ResultSet rs = ps.executeQuery()) {
@@ -225,23 +247,29 @@ public class ApplicationDAO {
                     return false;
                 }
                 if ("REJECTED".equals(oldStatus)) {
-                    System.out.println("This application was already rejected and cannot be changed.");
+                    System.out.println(
+                            "This application was already rejected and cannot be changed.");
                     conn.rollback();
                     return false;
                 }
-                try (PreparedStatement ps = conn.prepareStatement("UPDATE applications SET status = ? WHERE id = ?")) {
+                try (PreparedStatement ps =
+                        conn.prepareStatement("UPDATE applications SET status = ? WHERE id = ?")) {
                     ps.setString(1, status.name());
                     ps.setInt(2, applicationId);
                     ps.executeUpdate();
                 }
-                // A rejected candidate no longer holds a slot, and a rejection is final (checked above).
+                // A rejected candidate no longer holds a slot, and a rejection is final (checked
+                // above).
                 if (status == ApplicationStatus.REJECTED && !"REJECTED".equals(oldStatus)) {
                     JobDAO.changeOpenings(conn, jobId, 1);
                 }
                 conn.commit();
                 return true;
             } catch (SQLException ex) {
-                try { conn.rollback(); } catch (SQLException ignore) {}
+                try {
+                    conn.rollback();
+                } catch (SQLException ignore) {
+                }
                 throw ex;
             }
         } catch (SQLException e) {

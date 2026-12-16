@@ -1,8 +1,8 @@
 package service;
 
-import java.util.Comparator;
-
 import model.Job;
+
+import java.util.Comparator;
 
 /** Orders jobs by stipend, highest first. */
 public class SortByStipend implements Comparator<Job> {

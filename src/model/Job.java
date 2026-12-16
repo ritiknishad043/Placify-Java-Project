@@ -3,7 +3,7 @@ package model;
 import java.time.LocalDate;
 import java.util.LinkedHashSet;
 
-/**  Represents a job posting and supports natural ID sorting and applicant tracking. */
+/** Represents a job posting and supports natural ID sorting and applicant tracking. */
 public class Job implements Comparable<Job> {
     private int id;
     private int recruiterId;
@@ -17,9 +17,17 @@ public class Job implements Comparable<Job> {
     private LocalDate deadline;
     private final LinkedHashSet<Integer> applicants = new LinkedHashSet<>();
 
-    public Job(int id, int recruiterId, String title, String description,
-               String location, String jobType,
-               double stipend, int openings, double minCgpa, LocalDate deadline) {
+    public Job(
+            int id,
+            int recruiterId,
+            String title,
+            String description,
+            String location,
+            String jobType,
+            double stipend,
+            int openings,
+            double minCgpa,
+            LocalDate deadline) {
         this.id = id;
         this.recruiterId = recruiterId;
         this.title = title;
@@ -32,57 +40,80 @@ public class Job implements Comparable<Job> {
         this.deadline = deadline;
     }
 
-    public int getId(){ 
-        return id; 
-    }
-    public int getRecruiterId(){ return recruiterId; }
-    public String getTitle(){ return title; }
-    public String getDescription(){ 
-        return description; 
-    }
-    public String getLocation(){ 
-        return location; 
-    }
-    public String getJobType(){ 
-        return jobType; 
-    }
-    public double getStipend(){ 
-        return stipend; 
-    }
-    public int getOpenings(){ 
-        return openings; 
-    }
-    public double getMinCgpa(){ 
-        return minCgpa; 
-    }
-    public LocalDate getDeadline(){ 
-        return deadline; 
+    public int getId() {
+        return id;
     }
 
-    public void setId(int id){ this.id = id; }
-    public void setTitle(String title){ 
-        this.title = title; 
+    public int getRecruiterId() {
+        return recruiterId;
     }
-    public void setDescription(String desc){ 
-        this.description = desc; 
+
+    public String getTitle() {
+        return title;
     }
-    public void setLocation(String location){ 
-        this.location = location; 
+
+    public String getDescription() {
+        return description;
     }
-    public void setJobType(String jobType){ 
-        this.jobType = jobType; 
+
+    public String getLocation() {
+        return location;
     }
-    public void setStipend(double stipend){ 
-        this.stipend = stipend; 
+
+    public String getJobType() {
+        return jobType;
     }
-    public void setOpenings(int openings){ 
-        this.openings = openings; 
+
+    public double getStipend() {
+        return stipend;
     }
-    public void setMinCgpa(double minCgpa){ 
-        this.minCgpa = minCgpa; 
+
+    public int getOpenings() {
+        return openings;
     }
-    public void setDeadline(LocalDate deadline){ 
-        this.deadline = deadline; 
+
+    public double getMinCgpa() {
+        return minCgpa;
+    }
+
+    public LocalDate getDeadline() {
+        return deadline;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setDescription(String desc) {
+        this.description = desc;
+    }
+
+    public void setLocation(String location) {
+        this.location = location;
+    }
+
+    public void setJobType(String jobType) {
+        this.jobType = jobType;
+    }
+
+    public void setStipend(double stipend) {
+        this.stipend = stipend;
+    }
+
+    public void setOpenings(int openings) {
+        this.openings = openings;
+    }
+
+    public void setMinCgpa(double minCgpa) {
+        this.minCgpa = minCgpa;
+    }
+
+    public void setDeadline(LocalDate deadline) {
+        this.deadline = deadline;
     }
 
     public JobStatus getStatus() {
@@ -97,9 +128,17 @@ public class Job implements Comparable<Job> {
         return studentCgpa >= minCgpa;
     }
 
-    public void loadApplicant(int studentId) { applicants.add(studentId); }
-    public boolean hasApplicant(int studentId) { return applicants.contains(studentId); }
-    public int getApplicantCount()            { return applicants.size(); }
+    public void loadApplicant(int studentId) {
+        applicants.add(studentId);
+    }
+
+    public boolean hasApplicant(int studentId) {
+        return applicants.contains(studentId);
+    }
+
+    public int getApplicantCount() {
+        return applicants.size();
+    }
 
     @Override
     public int compareTo(Job other) {
