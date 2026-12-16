@@ -3,7 +3,7 @@ package model;
 import java.time.LocalDate;
 import java.util.LinkedHashSet;
 
-/** Represents a job posting and supports natural ID sorting and applicant tracking. */
+/**  Represents a job posting and supports natural ID sorting and applicant tracking. */
 public class Job implements Comparable<Job> {
     private int id;
     private int recruiterId;
