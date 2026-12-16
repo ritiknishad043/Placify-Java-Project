@@ -10,7 +10,7 @@ import java.util.Properties;
 public class DBConnection {
     private static String url = "jdbc:mysql://localhost:3306/placify_console";
     private static String user = "root";
-    private static String pass = "ritiknishad123";
+    private static String pass = "password";
 
     static {
         try {
